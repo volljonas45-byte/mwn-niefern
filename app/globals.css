@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  /* MWN Markenfarben – modernes, tiefes Industrieblau aus der alten Website */
+  --color-ink: #0a1322;
+  --color-ink-soft: #0f1c33;
+  --color-ink-line: #20304d;
+
+  --color-brand: #01358b;
+  --color-brand-700: #06296b;
+  --color-brand-600: #0a47a8;
+  --color-brand-500: #1d63c4;
+  --color-brand-400: #4f8ddc;
+  --color-brand-200: #b9d0ee;
+  --color-brand-50: #eef4fc;
+
+  --color-mist: #eef3fa;
+  --color-line: #e3e9f1;
+  --color-muted: #5a6b82;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(10, 19, 34, 0.04), 0 12px 32px -12px rgba(10, 19, 34, 0.18);
+  --shadow-soft: 0 10px 40px -20px rgba(1, 53, 139, 0.45);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-ink antialiased;
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 bg-brand text-white hover:bg-brand-600;
+    box-shadow: 0 8px 24px -10px rgba(1, 53, 139, 0.7);
+  }
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 border border-white/30 text-white hover:bg-white hover:text-ink;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 border border-line text-ink hover:border-brand hover:text-brand;
+  }
+}
+
+/* ---------- Editorial Label ---------- */
+.label {
+  @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand;
+}
+.label::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 1px;
+  background: var(--color-brand);
+  flex-shrink: 0;
+}
+.label-light { color: var(--color-brand-400); }
+.label-light::before { background: var(--color-brand-400); }
+
+/* ---------- Scroll-Reveal (IntersectionObserver toggelt .is-visible) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  filter: blur(6px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1), filter 0.7s ease;
+  will-change: opacity, transform;
+}
+.reveal-x {
+  opacity: 0;
+  transform: translateX(60px);
+  filter: blur(5px);
+  transition: opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1), transform 1.05s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+}
+.reveal.is-visible,
+.reveal-x.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+.reveal-d1 { transition-delay: 0.08s; }
+.reveal-d2 { transition-delay: 0.18s; }
+.reveal-d3 { transition-delay: 0.28s; }
+.reveal-d4 { transition-delay: 0.38s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-x { opacity: 1 !important; transform: none !important; filter: none !important; }
+}
+
+/* ---------- Hero: langsamer Ken-Burns-Zoom ---------- */
+@keyframes kenburns {
+  from { transform: scale(1.08); }
+  to { transform: scale(1.18); }
+}
+.kenburns {
+  animation: kenburns 18s ease-out forwards;
+}
+@keyframes heroFade {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-fade { animation: heroFade 1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-fade-1 { animation-delay: 0.1s; }
+.hero-fade-2 { animation-delay: 0.25s; }
+.hero-fade-3 { animation-delay: 0.45s; }
+.hero-fade-4 { animation-delay: 0.6s; }
+
+/* ---------- Laufticker ---------- */
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: tickerScroll 38s linear infinite;
+  width: max-content;
+}
